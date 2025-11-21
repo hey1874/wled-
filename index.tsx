@@ -357,20 +357,28 @@ const App = () => {
             cursor: pointer;
             padding: 4px 10px 4px 12px;
             border-radius: 20px;
-            transition: all 0.2s;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            user-select: none;
         }
         .settings-btn:hover { 
             color: #ccc; 
             background: rgba(255,255,255,0.08); 
             border-color: rgba(255,255,255,0.1);
         }
+        .settings-btn:active {
+            transform: scale(0.94);
+            background: rgba(255,255,255,0.05); 
+        }
         .settings-btn.active { 
             color: #fff; 
             background: rgba(255,255,255,0.1);
             border-color: rgba(255,255,255,0.2);
         }
+        .settings-btn svg {
+             transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
         .settings-btn.active svg {
-             /* Optional: animate spin if we want */
+             transform: rotate(90deg);
         }
         
         .btn-label {
@@ -495,7 +503,7 @@ const App = () => {
           width: 130px;
           height: 130px;
           border-radius: 50%;
-          transition: all 0.3s ease-out;
+          transition: all 0.4s ease;
           position: relative;
         }
 
@@ -505,22 +513,22 @@ const App = () => {
         }
 
         .lamp-lens.on {
-          /* The bulb surface */
+          /* Improved gradient for smoother transition */
           background: radial-gradient(
-            circle at 35% 35%, 
-            rgba(255, 255, 255, 0.95) 0%, 
-            rgba(var(--r), var(--g), var(--b), 0.8) 30%, 
-            rgba(var(--r), var(--g), var(--b), 0.9) 60%,
+            circle at 30% 30%, 
+            rgba(255, 255, 255, 0.92) 0%, 
+            rgba(var(--r), var(--g), var(--b), 0.4) 25%, 
+            rgba(var(--r), var(--g), var(--b), 0.7) 50%,
             var(--color-lit) 100%
           );
-          /* The glow layers */
+          /* Softer, more diffused glow layers */
           box-shadow: 
-            inset -5px -5px 20px rgba(0,0,0,0.2), /* Inner depth */
-            0 0 10px var(--color-lit),
-            0 0 30px var(--color-lit),
-            0 0 60px var(--color-lit),
-            0 0 100px var(--color-lit); /* Large diffusion */
+            inset -2px -2px 12px rgba(0,0,0,0.2), 
+            0 0 15px var(--color-lit),
+            0 0 35px var(--color-lit),
+            0 0 70px var(--color-lit); 
           opacity: var(--glow-opacity);
+          filter: blur(0.4px);
         }
 
         /* Glossy Reflection */
@@ -546,7 +554,166 @@ const App = () => {
           width: 300px;
           height: 300px;
           border-radius: 50%;
-          background: radial-gradient(circle, var(--color-lit) 0%, transparent 70%);
-          opacity: calc(var(--glow-opacity) * 0.15);
+          background: radial-gradient(circle, var(--color-lit) 0%, transparent 65%);
+          opacity: calc(var(--glow-opacity) * 0.12);
           pointer-events: none;
-          z-index: 
+          z-index: 0;
+          transition: opacity 0.4s ease;
+        }
+
+        .controls-area {
+            position: relative;
+            z-index: 2;
+        }
+
+        .power-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #555;
+        }
+
+        .power-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: none;
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 
+                inset 2px 2px 5px rgba(0,0,0,0.5),
+                inset -1px -1px 2px rgba(255,255,255,0.05),
+                0 0 0 1px #222;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .power-btn:hover { color: #888; }
+        .power-btn.active {
+            color: #fff;
+            box-shadow: 
+                0 0 15px rgba(255,255,255,0.1),
+                inset 2px 2px 5px rgba(0,0,0,0.5);
+            background: #252525;
+        }
+        .power-btn svg { filter: drop-shadow(0 0 2px rgba(255,255,255,0.3)); }
+        
+        .sliders {
+            background: #222;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .slider-group:last-child { margin-bottom: 0; }
+
+        .slider-label {
+            width: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+            margin-right: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .slider-label span { display: block; }
+        .slider-label .value { 
+            font-size: 8px; 
+            margin-top: 2px; 
+            font-family: monospace; 
+            opacity: 0.7; 
+        }
+
+        .range-wrapper {
+            flex: 1;
+            position: relative;
+            height: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus { outline: none; }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #111;
+            border-radius: 3px;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+            border: 1px solid #333;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #888;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -6px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            border: 1px solid #444;
+            transition: background 0.2s;
+        }
+
+        .red-track input[type=range]::-webkit-slider-thumb:hover { background: #ff5252; }
+        .green-track input[type=range]::-webkit-slider-thumb:hover { background: #69f0ae; }
+        .blue-track input[type=range]::-webkit-slider-thumb:hover { background: #448aff; }
+        .bright-track input[type=range]::-webkit-slider-thumb:hover { background: #ffd740; }
+
+        .brightness-group {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #2a2a2a;
+        }
+        .brightness-group .slider-label { width: auto; margin-right: 15px; align-items: flex-start;}
+
+        .presets {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+        }
+        .preset-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #222;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .preset-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px currentColor;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+const root = createRoot(document.getElementById("root")!);
+root.render(<App />);
