@@ -152,7 +152,6 @@ const App = () => {
         <div className="lamp-container">
           <div className="lamp-bezel">
             <div className={`lamp-lens ${power ? "on" : "off"}`}>
-              <div className="reflection"></div>
             </div>
           </div>
           {/* Ambient bloom that hits the casing */}
@@ -357,7 +356,7 @@ const App = () => {
             cursor: pointer;
             padding: 4px 10px 4px 12px;
             border-radius: 20px;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: background 0.2s, color 0.2s, transform 0.1s ease-out;
             user-select: none;
         }
         .settings-btn:hover { 
@@ -366,7 +365,7 @@ const App = () => {
             border-color: rgba(255,255,255,0.1);
         }
         .settings-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.92);
             background: rgba(255,255,255,0.05); 
         }
         .settings-btn.active { 
@@ -375,7 +374,7 @@ const App = () => {
             border-color: rgba(255,255,255,0.2);
         }
         .settings-btn svg {
-             transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .settings-btn.active svg {
              transform: rotate(90deg);
@@ -513,36 +512,13 @@ const App = () => {
         }
 
         .lamp-lens.on {
-          /* Improved gradient for smoother transition */
-          background: radial-gradient(
-            circle at 30% 30%, 
-            rgba(255, 255, 255, 0.92) 0%, 
-            rgba(var(--r), var(--g), var(--b), 0.4) 25%, 
-            rgba(var(--r), var(--g), var(--b), 0.7) 50%,
-            var(--color-lit) 100%
-          );
-          /* Softer, more diffused glow layers */
+          /* Opaque gradient: White center fading to color. Removes dark center and texture. */
+          background: radial-gradient(circle, #fff 0%, var(--color-lit) 100%);
+          /* Smooth glow */
           box-shadow: 
-            inset -2px -2px 12px rgba(0,0,0,0.2), 
-            0 0 15px var(--color-lit),
-            0 0 35px var(--color-lit),
-            0 0 70px var(--color-lit); 
+            0 0 30px var(--color-lit),
+            0 0 60px var(--color-lit); 
           opacity: var(--glow-opacity);
-          filter: blur(0.4px);
-        }
-
-        /* Glossy Reflection */
-        .reflection {
-          position: absolute;
-          top: 20px;
-          left: 25px;
-          width: 50px;
-          height: 30px;
-          border-radius: 50%;
-          background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0));
-          transform: rotate(-45deg);
-          filter: blur(2px);
-          pointer-events: none;
         }
 
         /* Ambient light hitting the casing below the lamp */
