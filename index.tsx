@@ -586,7 +586,7 @@ const App = () => {
         
         .sliders {
             background: #222;
-            padding: 20px;
+            padding: 25px 20px; /* Increased padding for touch friendliness */
             border-radius: 16px;
             box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
             margin-bottom: 20px;
@@ -596,7 +596,7 @@ const App = () => {
         .slider-group {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 25px; /* Increased spacing between sliders */
         }
         .slider-group:last-child { margin-bottom: 0; }
 
@@ -621,49 +621,72 @@ const App = () => {
         .range-wrapper {
             flex: 1;
             position: relative;
-            height: 24px;
+            height: 40px; /* Tall touch target */
             display: flex;
             align-items: center;
+            margin-right: 5px;
         }
 
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
+            height: 100%; /* Full height of wrapper */
             background: transparent;
+            cursor: pointer;
+            touch-action: none; /* Prevent page scrolling while dragging */
         }
         input[type=range]:focus { outline: none; }
 
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
-            height: 6px;
+            height: 10px; /* Thicker track */
             cursor: pointer;
             background: #111;
-            border-radius: 3px;
+            border-radius: 5px;
             box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
             border: 1px solid #333;
         }
 
         input[type=range]::-webkit-slider-thumb {
-            height: 16px;
-            width: 16px;
+            height: 28px; /* Larger knob */
+            width: 28px;
             border-radius: 50%;
-            background: #888;
+            background: #e0e0e0;
             cursor: pointer;
             -webkit-appearance: none;
-            margin-top: -6px;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-            border: 1px solid #444;
-            transition: background 0.2s;
+            margin-top: -10px; /* Centers the thumb on the track */
+            box-shadow: 
+                0 2px 5px rgba(0,0,0,0.6),
+                inset 0 -2px 4px rgba(0,0,0,0.2);
+            border: 1px solid #888;
+            transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
         }
 
-        .red-track input[type=range]::-webkit-slider-thumb:hover { background: #ff5252; }
-        .green-track input[type=range]::-webkit-slider-thumb:hover { background: #69f0ae; }
-        .blue-track input[type=range]::-webkit-slider-thumb:hover { background: #448aff; }
-        .bright-track input[type=range]::-webkit-slider-thumb:hover { background: #ffd740; }
+        /* Active styling for better feedback */
+        .red-track input[type=range]::-webkit-slider-thumb:active { 
+            background: #ff5252; 
+            box-shadow: 0 0 12px rgba(255, 82, 82, 0.6); 
+            transform: scale(1.15); 
+        }
+        .green-track input[type=range]::-webkit-slider-thumb:active { 
+            background: #69f0ae; 
+            box-shadow: 0 0 12px rgba(105, 240, 174, 0.6); 
+            transform: scale(1.15); 
+        }
+        .blue-track input[type=range]::-webkit-slider-thumb:active { 
+            background: #448aff; 
+            box-shadow: 0 0 12px rgba(68, 138, 255, 0.6); 
+            transform: scale(1.15); 
+        }
+        .bright-track input[type=range]::-webkit-slider-thumb:active { 
+            background: #ffd740; 
+            box-shadow: 0 0 12px rgba(255, 215, 64, 0.6); 
+            transform: scale(1.15); 
+        }
 
         .brightness-group {
-            margin-top: 25px;
-            padding-top: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
             border-top: 1px solid #2a2a2a;
         }
         .brightness-group .slider-label { width: auto; margin-right: 15px; align-items: flex-start;}
